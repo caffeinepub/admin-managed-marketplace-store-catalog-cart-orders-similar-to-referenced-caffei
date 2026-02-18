@@ -1,2 +1,3 @@
-# admin-managed-marketplace-store-catalog-cart-orders-similar-to-referenced-caffei
-Exported from Caffeine project: Admin-managed marketplace store (catalog, cart, orders) similar to referenced Caffeine store
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

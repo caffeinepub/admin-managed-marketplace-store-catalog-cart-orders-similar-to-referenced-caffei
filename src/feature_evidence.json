@@ -1,0 +1,92 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-extend-the-admin-product-editor-ui-to-support-uploading-image-files-to-the-backend-and-attaching-them-to-the-product-as-stored-media-while-keeping-the-existing-ability-to-add-image-urls-asset-urls-if-present",
+      "featureTitle": "Extend the admin Product Editor UI to support uploading image files to the backend and attaching them to the product as stored media, while keeping the existing ability to add image URLs/asset URLs if present.",
+      "files": [
+        "frontend/src/components/admin/ProductMediaUploader.tsx",
+        "frontend/src/pages/admin/ProductEditor.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-extend-the-admin-product-editor-ui-to-support-uploading-a-single-audio-file-per-product-and-saving-it-to-the-backend-as-stored-media",
+      "featureTitle": "Extend the admin Product Editor UI to support uploading a single audio file per product and saving it to the backend as stored media.",
+      "files": [
+        "frontend/src/components/admin/ProductAudioUploader.tsx",
+        "frontend/src/pages/admin/ProductEditor.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-hover-to-play-audio-behavior-on-the-storefront-product-listing-when-a-user-hovers-a-productcard-for-a-product-that-has-an-attached-audio-file-the-audio-should-play-automatically-when-hover-ends-playback-should-stop-and-reset",
+      "featureTitle": "Add hover-to-play audio behavior on the Storefront product listing: when a user hovers a ProductCard for a product that has an attached audio file, the audio should play automatically; when hover ends, playback should stop and reset.",
+      "files": [
+        "frontend/src/components/store/ProductCard.tsx",
+        "frontend/src/components/store/useHoverAudio.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-consistent-visual-theme-across-storefront-product-cards-and-admin-product-editor-that-fits-a-modern-marketplace-style-avoid-blue-purple-as-primary-colors-including-a-defined-accent-color-typography-hierarchy-and-consistent-card-button-styling",
+      "featureTitle": "Apply a coherent, consistent visual theme across storefront, product cards, and admin product editor that fits a modern marketplace style (avoid blue/purple as primary colors), including a defined accent color, typography hierarchy, and consistent card/button styling.",
+      "files": [
+        "frontend/src/components/store/ProductCard.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/Storefront.tsx",
+        "frontend/src/pages/admin/ProductEditor.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

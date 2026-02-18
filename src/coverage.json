@@ -1,0 +1,120 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T11:51:11.608Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 6,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Add backend support for uploading and storing product media (images and audio) inside the canister, including: (1) a stable media store keyed by a generated mediaId, (2) metadata for each media item (at minimum: contentType and byteSize), (3) update the Product model to reference stored media (image mediaIds and optional audio mediaId) instead of relying only on external image URLs, and (4) query methods to fetch media bytes + contentType by mediaId for frontend playback/rendering.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement a conditional Motoko state migration for existing deployments to preserve existing products when introducing the updated Product schema and any new stable media storage structures.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Extend the admin Product Editor UI to support uploading image files to the backend and attaching them to the product as stored media, while keeping the existing ability to add image URLs/asset URLs if present.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/admin/ProductMediaUploader.tsx",
+          "frontend/src/pages/admin/ProductEditor.tsx",
+          "frontend/src/components/admin/ImagePicker.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/admin/ProductMediaUploader.tsx",
+          "frontend/src/pages/admin/ProductEditor.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Extend the admin Product Editor UI to support uploading a single audio file per product and saving it to the backend as stored media.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/admin/ProductAudioUploader.tsx",
+          "frontend/src/pages/admin/ProductEditor.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/admin/ProductAudioUploader.tsx",
+          "frontend/src/pages/admin/ProductEditor.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Add hover-to-play audio behavior on the Storefront product listing: when a user hovers a ProductCard for a product that has an attached audio file, the audio should play automatically; when hover ends, playback should stop and reset.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/store/useHoverAudio.ts",
+          "frontend/src/components/store/ProductCard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/store/useHoverAudio.ts",
+          "frontend/src/components/store/ProductCard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Apply a coherent, consistent visual theme across storefront, product cards, and admin product editor that fits a modern marketplace style (avoid blue/purple as primary colors), including a defined accent color, typography hierarchy, and consistent card/button styling.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/pages/Storefront.tsx",
+          "frontend/src/components/store/ProductCard.tsx",
+          "frontend/src/pages/admin/ProductEditor.tsx",
+          "frontend/public/assets/generated/store-hero.dim_1600x600.png",
+          "frontend/public/assets/generated/store-logo.dim_512x512.png"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/pages/Storefront.tsx",
+          "frontend/src/components/store/ProductCard.tsx",
+          "frontend/src/pages/admin/ProductEditor.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/admin/ProductAudioUploader.tsx",
+    "frontend/src/components/admin/ProductMediaUploader.tsx",
+    "frontend/src/components/store/ProductCard.tsx",
+    "frontend/src/components/store/useHoverAudio.ts",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/index.css",
+    "frontend/src/pages/ProductDetail.tsx",
+    "frontend/src/pages/Storefront.tsx",
+    "frontend/src/pages/admin/ProductEditor.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

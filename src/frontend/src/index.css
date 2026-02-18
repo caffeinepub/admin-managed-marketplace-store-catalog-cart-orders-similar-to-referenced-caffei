@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        --background: 0.99 0.005 60;
+        --foreground: 0.20 0.015 60;
+        --card: 1 0 0;
+        --card-foreground: 0.20 0.015 60;
+        --popover: 1 0 0;
+        --popover-foreground: 0.20 0.015 60;
+        --primary: 0.50 0.18 35;
+        --primary-foreground: 0.99 0.005 60;
+        --secondary: 0.94 0.01 60;
+        --secondary-foreground: 0.20 0.015 60;
+        --muted: 0.96 0.008 60;
+        --muted-foreground: 0.50 0.015 60;
+        --accent: 0.65 0.16 35;
+        --accent-foreground: 0.99 0.005 60;
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.99 0.005 60;
+        --border: 0.92 0.008 60;
+        --input: 0.92 0.008 60;
+        --ring: 0.50 0.18 35;
+        --chart-1: 0.60 0.18 150;
+        --chart-2: 0.65 0.16 200;
+        --chart-3: 0.55 0.20 280;
+        --chart-4: 0.70 0.14 100;
+        --chart-5: 0.50 0.22 340;
+    }
+
+    .dark {
+        --background: 0.15 0.015 60;
+        --foreground: 0.96 0.005 60;
+        --card: 0.18 0.015 60;
+        --card-foreground: 0.96 0.005 60;
+        --popover: 0.17 0.015 60;
+        --popover-foreground: 0.96 0.005 60;
+        --primary: 0.70 0.15 40;
+        --primary-foreground: 0.15 0.015 60;
+        --secondary: 0.25 0.015 60;
+        --secondary-foreground: 0.96 0.005 60;
+        --muted: 0.22 0.012 60;
+        --muted-foreground: 0.60 0.010 60;
+        --accent: 0.55 0.14 40;
+        --accent-foreground: 0.96 0.005 60;
+        --destructive: 0.60 0.20 25;
+        --destructive-foreground: 0.96 0.005 60;
+        --border: 0.28 0.012 60;
+        --input: 0.28 0.012 60;
+        --ring: 0.70 0.15 40;
+        --chart-1: 0.65 0.16 150;
+        --chart-2: 0.70 0.14 200;
+        --chart-3: 0.60 0.18 280;
+        --chart-4: 0.75 0.12 100;
+        --chart-5: 0.55 0.20 340;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}

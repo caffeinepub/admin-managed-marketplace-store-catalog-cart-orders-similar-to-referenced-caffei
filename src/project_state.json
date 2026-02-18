@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "App rebuild/deployment workflow for an item store; planning to add image uploads and per-item audio uploads with hover playback.",
+  "architectural_notes": [],
+  "known_issues": [
+    "Previous build attempt failed to implement the requested image/audio upload features; user requested a retry."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-extend-the-admin-product-editor-ui-to-support-uploading-image-files-to-the-backend-and-attaching-them-to-the-product-as-stored-media-while-keeping-the-existing-ability-to-add-image-urls-asset-urls-if-present",
+      "title": "Extend the admin Product Editor UI to support uploading image files to the backend and attaching them to the product as stored media, while keeping the existing ability to add image URLs/asset URLs if present.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-the-admin-product-editor-ui-to-support-uploading-a-single-audio-file-per-product-and-saving-it-to-the-backend-as-stored-media",
+      "title": "Extend the admin Product Editor UI to support uploading a single audio file per product and saving it to the backend as stored media.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-hover-to-play-audio-behavior-on-the-storefront-product-listing-when-a-user-hovers-a-productcard-for-a-product-that-has-an-attached-audio-file-the-audio-should-play-automatically-when-hover-ends-playback-should-stop-and-reset",
+      "title": "Add hover-to-play audio behavior on the Storefront product listing: when a user hovers a ProductCard for a product that has an attached audio file, the audio should play automatically; when hover ends, playback should stop and reset.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-consistent-visual-theme-across-storefront-product-cards-and-admin-product-editor-that-fits-a-modern-marketplace-style-avoid-blue-purple-as-primary-colors-including-a-defined-accent-color-typography-hierarchy-and-consistent-card-button-styling",
+      "title": "Apply a coherent, consistent visual theme across storefront, product cards, and admin product editor that fits a modern marketplace style (avoid blue/purple as primary colors), including a defined accent color, typography hierarchy, and consistent card/button styling.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add image upload support (upload/store images for items)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add per-item audio upload and audio playback on hover in store listing",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add backend support for uploading and storing product media (images and audio) inside the canister, including: (1) a stable media store keyed by a generated mediaId, (2) metadata for each media item (at minimum: contentType and byteSize), (3) update the Product model to reference stored media (image mediaIds and optional audio mediaId) instead of relying only on external image URLs, and (4) query methods to fetch media bytes + contentType by mediaId for frontend playback/rendering.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement a conditional Motoko state migration for existing deployments to preserve existing products when introducing the updated Product schema and any new stable media storage structures.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Caffeine Store",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

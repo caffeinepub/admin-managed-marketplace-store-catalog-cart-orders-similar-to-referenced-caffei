@@ -1,0 +1,122 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Caffeine Store: product media uploads + hover audio playback + theme polish",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Extend admin Product Editor to upload image files and attach stored image media while keeping URL-based images.",
+      "acceptanceCriteria": [
+        "In the product editor (/admin/products/new and /admin/products/:productId), an admin can select one or more local image files and upload them.",
+        "After upload, the product editor shows a thumbnail preview for uploaded images and allows removing them before saving the product.",
+        "Saving a product persists the references to the uploaded images so they render on Storefront product cards and Product Detail pages."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/ProductMediaUploader.tsx",
+          "operation": "create",
+          "description": "Add an admin-only uploader component for product images that reads local files, creates blob-storage ExternalBlob instances, supports upload progress UI, shows thumbnail previews, and supports removing pending uploads before saving. Use the blob-storage ExternalBlob capability for browser-to-canister blob upload + direct URL rendering; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/ProductEditor.tsx",
+          "operation": "modify",
+          "description": "Wire ProductMediaUploader into the Product Editor to manage uploaded image blobs alongside existing ImagePicker URL images; include uploaded images in the saved Product payload (while preserving existing URL fields). Ensure the editor can load existing products that already have uploaded image blobs and show them in the preview list."
+        },
+        {
+          "path": "frontend/src/components/admin/ImagePicker.tsx",
+          "operation": "modify",
+          "description": "Keep URL/asset-image selection intact but adjust asset references to use the static generated image workspace paths under frontend/public/assets/generated (store-hero.dim_1600x600.png, store-logo.dim_512x512.png) so admin URLs remain valid after asset wiring."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Extend admin Product Editor to upload, replace, or remove a single audio file per product as stored media.",
+      "acceptanceCriteria": [
+        "In the product editor, an admin can select and upload one audio file for the product (and replace/remove it).",
+        "The editor clearly indicates whether an audio file is attached to the product.",
+        "Saving a product persists the reference to the uploaded audio file."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/ProductAudioUploader.tsx",
+          "operation": "create",
+          "description": "Add an admin-only uploader component for a single product audio attachment: select/upload, replace, remove, and show a clear attached-state indicator (including filename and optional 'preview' play control). Use the blob-storage ExternalBlob capability for audio upload and obtaining a direct URL for preview playback; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/ProductEditor.tsx",
+          "operation": "modify",
+          "description": "Wire ProductAudioUploader into the Product Editor form state; persist the audio reference in the saved Product payload, support replacing/removing an existing audio attachment, and ensure edit mode correctly reflects whether audio is already attached."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Play product audio on hover over Storefront product cards and stop/reset on hover end.",
+      "acceptanceCriteria": [
+        "Hovering a product card with audio starts playback without requiring a click.",
+        "Moving the pointer away stops playback and resets the audio to the beginning.",
+        "Hovering a product card without audio does not throw errors and behaves as it does today.",
+        "Audio playback does not block navigation: clicking the card still navigates to the product detail page."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/store/useHoverAudio.ts",
+          "operation": "create",
+          "description": "Create a small hook that manages an HTMLAudioElement lifecycle for a product: derive an audio source from the product's stored audio blob (prefer blob-storage ExternalBlob direct URL when available), start on hover, stop + reset on unhover, and guard against missing audio. Use the blob-storage ExternalBlob capability (getDirectURL) for efficient audio playback; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/store/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Attach hover handlers to ProductCard to invoke useHoverAudio when the product has an attached audio file; ensure mouse leave stops and resets playback, and keep the Link click navigation behavior unchanged."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a consistent modern marketplace theme across Storefront hero, product cards, and admin product editor with a non-blue/non-purple accent.",
+      "acceptanceCriteria": [
+        "Storefront hero, product cards, and admin product editor share consistent visual styling (colors, spacing, typography).",
+        "Primary accent color is not blue or purple.",
+        "User-facing text remains in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Refine global theme tokens (accent/primary, typography defaults, radius/shadows) to reinforce a modern marketplace look while keeping the primary accent non-blue/non-purple; ensure consistency across cards/buttons via existing Tailwind token usage."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions (e.g., shadows/typography scales if needed) to support consistent card and button styling aligned with the updated CSS variables."
+        },
+        {
+          "path": "frontend/src/pages/Storefront.tsx",
+          "operation": "modify",
+          "description": "Polish the storefront hero section styling (overlay, typography hierarchy, spacing) to match the shared theme; keep all user-facing copy in English and continue using the generated hero image."
+        },
+        {
+          "path": "frontend/src/components/store/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Align product card styling with the shared theme (consistent padding, hover elevation, image treatment, and typography hierarchy) while keeping existing layout and navigation."
+        },
+        {
+          "path": "frontend/src/pages/admin/ProductEditor.tsx",
+          "operation": "modify",
+          "description": "Update admin editor layout/styling to match the shared theme (card sections, spacing, labels/help text), ensuring consistency with storefront components and keeping English user-facing text."
+        },
+        {
+          "path": "frontend/public/assets/generated/store-hero.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated storefront hero image as a static frontend asset at frontend/public/assets/generated/store-hero.dim_1600x600.png for consistent use across storefront and fallbacks."
+        },
+        {
+          "path": "frontend/public/assets/generated/store-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated store logo image as a static frontend asset at frontend/public/assets/generated/store-logo.dim_512x512.png for consistent use in header/admin assets."
+        }
+      ]
+    }
+  ]
+}

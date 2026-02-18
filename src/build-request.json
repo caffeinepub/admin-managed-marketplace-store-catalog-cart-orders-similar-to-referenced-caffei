@@ -1,0 +1,151 @@
+{
+  "kind": "build_request",
+  "title": "Add product image upload + per-item audio upload with hover playback",
+  "projectName": "Caffeine Store",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Add backend support for uploading and storing product media (images and audio) inside the canister, including: (1) a stable media store keyed by a generated mediaId, (2) metadata for each media item (at minimum: contentType and byteSize), (3) update the Product model to reference stored media (image mediaIds and optional audio mediaId) instead of relying only on external image URLs, and (4) query methods to fetch media bytes + contentType by mediaId for frontend playback/rendering.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "image can be uploaded",
+          "also sound upload for each item and for audio playback when hovering over items in store",
+          "retry"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admins can upload an image file and receive a mediaId that can be attached to a product.",
+        "Admins can upload an audio file and receive a mediaId that can be attached to a product.",
+        "A product can store multiple image mediaIds and zero or one audio mediaId.",
+        "Frontend can request media by mediaId and receive the exact bytes and a correct contentType (e.g., image/png, image/jpeg, audio/mpeg, audio/wav).",
+        "Media is persisted across upgrades (stable state)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a conditional Motoko state migration for existing deployments to preserve existing products when introducing the updated Product schema and any new stable media storage structures.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "retry"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Upgrading from the current version does not trap during canister upgrade.",
+        "Existing products remain listable/editable after upgrade.",
+        "If existing products only have image URL strings, they remain usable (either mapped into the new schema or supported via backward-compatible fields) without breaking Storefront, Admin Products, and Product Detail pages."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Extend the admin Product Editor UI to support uploading image files to the backend and attaching them to the product as stored media, while keeping the existing ability to add image URLs/asset URLs if present.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "image can be uploaded",
+          "do so",
+          "retry"
+        ]
+      },
+      "acceptanceCriteria": [
+        "In the product editor (/admin/products/new and /admin/products/:productId), an admin can select one or more local image files and upload them.",
+        "After upload, the product editor shows a thumbnail preview for uploaded images and allows removing them before saving the product.",
+        "Saving a product persists the references to the uploaded images so they render on Storefront product cards and Product Detail pages."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Extend the admin Product Editor UI to support uploading a single audio file per product and saving it to the backend as stored media.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "also sound upload for each item and for audio playback when hovering over items in store",
+          "retry"
+        ]
+      },
+      "acceptanceCriteria": [
+        "In the product editor, an admin can select and upload one audio file for the product (and replace/remove it).",
+        "The editor clearly indicates whether an audio file is attached to the product.",
+        "Saving a product persists the reference to the uploaded audio file."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add hover-to-play audio behavior on the Storefront product listing: when a user hovers a ProductCard for a product that has an attached audio file, the audio should play automatically; when hover ends, playback should stop and reset.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "audio playback when hovering over items in store",
+          "retry"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hovering a product card with audio starts playback without requiring a click.",
+        "Moving the pointer away stops playback and resets the audio to the beginning.",
+        "Hovering a product card without audio does not throw errors and behaves as it does today.",
+        "Audio playback does not block navigation: clicking the card still navigates to the product detail page."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Apply a coherent, consistent visual theme across storefront, product cards, and admin product editor that fits a modern marketplace style (avoid blue/purple as primary colors), including a defined accent color, typography hierarchy, and consistent card/button styling.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "retry"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Storefront hero, product cards, and admin product editor share consistent visual styling (colors, spacing, typography).",
+        "Primary accent color is not blue or purple.",
+        "User-facing text remains in English."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor with all logic in backend/main.mo; add backend/migration.mo only if required by the conditional migration policy.",
+    "Do not edit any files under frontend/src/components/ui or any paths listed as immutable: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "No external databases or external object storage; media must be stored on the Internet Computer within the app’s canister(s).",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Implementing audio looping behavior on hover (play once per hover by default).",
+    "Supporting multiple audio files per product.",
+    "Real-time streaming, adaptive bitrate audio, or chunked media streaming beyond basic upload/download.",
+    "Third-party media hosting integrations (e.g., S3, Cloudinary)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

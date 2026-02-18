@@ -1,0 +1,68 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T11:51:11.604Z",
+  "summary": "Frontend adds admin image/audio upload components using `ExternalBlob`, hover-to-play audio on product cards, and a new theme via CSS variables. Backend updates `Product` to include `imageBlobs` and optional `audio` and adds a migration module, but the diff does not show a stable media store keyed by mediaId, media metadata, or explicit query APIs to fetch media bytes by mediaId as specified.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Stable media store keyed by generated mediaId, metadata (contentType, byteSize), and query methods to fetch media bytes + contentType by mediaId; update Product to reference mediaIds (multiple images + optional audio) rather than relying on external URLs.",
+      "reason": "The diff shows `Product` storing `imageBlobs : [Storage.ExternalBlob]` and `audio : ?Storage.ExternalBlob` directly, not mediaId references. No stable map/store keyed by a generated `mediaId`, no explicit metadata structure, and no query methods for `getMedia(mediaId)` returning bytes and `contentType` are visible in the provided backend diff.",
+      "evidence": [
+        "backend/main.mo (Product type uses `imageBlobs : [Storage.ExternalBlob]` and `audio : ?Storage.ExternalBlob`; no mediaId store/query methods shown)",
+        "backend/migration.mo (NewProduct uses `imageBlobs : [Storage.ExternalBlob]` and `audio : ?Storage.ExternalBlob`, not mediaIds)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Admin product editor uploads image files to backend and attaches them as stored media references (mediaIds), while retaining URL/asset URL support.",
+      "reason": "The UI uploads convert files into `ExternalBlob.fromBytes(...)` and uses `blob.getDirectURL()` for previews, but the diff does not show receiving/storing a backend-generated `mediaId` and attaching that id to the product. The product editor persists `imageBlobs` directly rather than mediaId references.",
+      "evidence": [
+        "frontend/src/components/admin/ProductMediaUploader.tsx (creates `ExternalBlob.fromBytes(uint8Array)`; no mediaId returned/used)",
+        "frontend/src/pages/admin/ProductEditor.tsx (uses `imageBlobs` in Product payload; no mediaId fields shown)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Admin product editor uploads a single audio file per product to backend and saves it as stored media reference (mediaId), with replace/remove support.",
+      "reason": "The audio uploader similarly creates an `ExternalBlob` client-side and passes it up; the diff does not show receiving a backend `mediaId` for the uploaded audio and persisting that id on the product model.",
+      "evidence": [
+        "frontend/src/components/admin/ProductAudioUploader.tsx (creates `ExternalBlob.fromBytes(uint8Array)`; no mediaId returned/used)",
+        "frontend/src/pages/admin/ProductEditor.tsx (persists `audio` as `ExternalBlob | undefined`, not a mediaId)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Admin audio uploader includes in-editor play/pause preview controls for the attached audio file.",
+      "reason": "REQ-4 requires upload/attach/replace/remove and indicating attachment status; it does not request playback preview controls in the editor.",
+      "evidence": [
+        "frontend/src/components/admin/ProductAudioUploader.tsx (Play/Pause UI and `new Audio(audio.getDirectURL())` playback logic)"
+      ]
+    },
+    {
+      "description": "Upload progress tracking UI for image and audio uploads.",
+      "reason": "REQ-3/REQ-4 do not require progress indicators; these are additional UI behaviors.",
+      "evidence": [
+        "frontend/src/components/admin/ProductMediaUploader.tsx (per-file progress state + Progress component)",
+        "frontend/src/components/admin/ProductAudioUploader.tsx (uploadProgress + Progress component)"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/components/admin/ProductAudioUploader.tsx",
+    "frontend/src/components/admin/ProductMediaUploader.tsx",
+    "frontend/src/components/store/ProductCard.tsx",
+    "frontend/src/components/store/useHoverAudio.ts",
+    "frontend/src/index.css",
+    "frontend/src/pages/ProductDetail.tsx",
+    "frontend/src/pages/Storefront.tsx",
+    "frontend/src/pages/admin/ProductEditor.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
